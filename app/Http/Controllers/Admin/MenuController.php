@@ -93,7 +93,7 @@ class MenuController extends Controller
             $imagePath = 'storage/' . $request->file('image')->store('menus', 'public');
         }
 
-        Menu::update([
+        $menu->update([
             'name' => $request->name,
             'description' => $request->description,
             'image' => $imagePath,

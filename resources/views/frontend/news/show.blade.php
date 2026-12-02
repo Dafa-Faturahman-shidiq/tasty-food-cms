@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', '{{$news->slug}} - Tasty Food')
+@section('title', $news->title . ' - Tasty Food')
 
 @section('content')
     <section class="bg-white section-space">

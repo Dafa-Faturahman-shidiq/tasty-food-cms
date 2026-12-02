@@ -65,7 +65,7 @@
                     <div class="p-4 px-6 flex items-center justify-between gap-4 hover:bg-neutral-50/70 transition">
                         <div class="flex items-center gap-3 min-w-0">
                             <img src="{{ asset($news->image) }}" alt="{{ $news->title }}" 
-                                 class="w-12 h-10 object-cover rounded-sm border border-neutral-200 shrink-0">
+                                    class="w-12 h-10 object-cover rounded-sm border border-neutral-200 shrink-0">
                             <div class="min-w-0">
                                 <p class="text-sm font-bold text-neutral-900 truncate">{{ $news->title }}</p>
                                 <p class="text-[11px] text-neutral-400 mt-0.5">
@@ -75,7 +75,7 @@
                         </div>
 
                         <a href="{{ route('admin.news.edit', $news->id) }}" 
-                           class="px-2.5 py-1 text-[11px] font-semibold rounded-sm border border-neutral-300 text-neutral-700 hover:bg-black hover:text-white hover:border-black transition shrink-0">
+                            class="px-2.5 py-1 text-[11px] font-semibold rounded-sm border border-neutral-300 text-neutral-700 hover:bg-black hover:text-white hover:border-black transition shrink-0">
                             Edit
                         </a>
                     </div>
@@ -91,7 +91,7 @@
         <div class="bg-white rounded-sm shadow-sm border border-neutral-100 flex flex-col">
             <div class="px-6 py-4 border-b border-neutral-100 flex items-center justify-between">
                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-black">Pesan Masuk Terbaru</h4>
-                <a href="{{ route('admin.messages.index') }}" class="text-xs font-semibold text-neutral-500 hover:text-black transition">
+                <a href="{{ route('admin.messages.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-900 transition">
                     Lihat Semua →
                 </a>
             </div>

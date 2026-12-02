@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>@yield('title', 'Tasty Food - Healthy & Tasty Food')</title>
+    {{-- code meta --}}
+    <meta name="description" content="Platform Makanan Nusantara Terlengkap">
+    <meta name="keywords" content="Makanan, review makanan, makanan nusantara">
 
     <!-- Google Font (Montserrat) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
