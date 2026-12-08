@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\NewsController;
+use App\Http\Controllers\Api\GalleryController;
 
 // Route login
 Route::post('/login', [AuthController::class, 'login']);
@@ -27,4 +28,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // News
     Route::apiResource('news', NewsController::class);
 
+    // Gallery
+    Route::apiResource('galleries', GalleryController::class);
 });

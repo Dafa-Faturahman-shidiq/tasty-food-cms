@@ -45,7 +45,7 @@ class GalleryController extends Controller
             'is_featured' => $request->boolean('is_featured')
         ]);
 
-        return redirect()->route('admin.galleries.index')->with('succes', 'Foto Galleri Baerhasil diTambahkan');
+        return redirect()->route('admin.galleries.index')->with('success', 'Foto Galleri Baerhasil diTambahkan');
     }
 
     /**
@@ -63,21 +63,25 @@ class GalleryController extends Controller
     {
         $request->validate([
             'title' => 'nullable|string|max:255',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
-
-        if (hasFile('image')) {
-            $path = $request->file('image')->store('gallery', 'public');
-            $gallery->image = 'storage/'. $path;
+    
+        $imagePath = $gallery->image;
+    
+        if ($request->hasFile('image')) {
+            if (str_starts_with($gallery->image, 'storage/')) {
+                Storage::disk('public')->delete(str_replace('storage/', '', $gallery->image));
+            }
+            $imagePath = 'storage/' . $request->file('image')->store('gallery', 'public');
         }
-
-        Gallery::create([
+    
+        $gallery->update([
             'title' => $request->title,
-            'image' => 'storage' . $path,
-            'is_featured' => $request->boolean('is_featured')
+            'image' => $imagePath,
+            'is_featured' => $request->boolean('is_featured'),
         ]);
-
-        return redirect()->route('admin.galleries.index')->with('succes', 'Foto Galeri Berhasil di Ubah');
+    
+        return redirect()->route('admin.galleries.index')->with('success', 'Foto Galeri Berhasil diubah');
     }
 
     /**
@@ -85,12 +89,12 @@ class GalleryController extends Controller
      */
     public function destroy(Gallery $gallery)
     {
-        if ($gallery->image) {
-            Storage::disk('public')->delete(str_replace('storage/', '', $news->image));
+        if (str_starts_with($gallery->image, 'storage/')) {
+            Storage::disk('public')->delete(str_replace('storage/', '', $gallery->image));
         }
 
         $gallery->delete();
 
-        return redirect()->route('admin.galleries.index')->with('succes', 'Foto Galeri Berhasil Hapus');
+        return redirect()->route('admin.galleries.index')->with('success', 'Foto Galeri Berhasil Hapus');
     }
 }
