@@ -14,25 +14,14 @@ class PengunjungController extends Controller
     // PENGUNJUNG : HOME
     public function showHome()
     {
-
         // Menu
         $menus = Menu::where('is_featured', true)->latest()->take(4)->get();
 
-        //  Berita Spesifik
-        $featuredNews = News::where('is_featured', true)
-                                ->latest()
-                                ->first();
+        // Berita (kartu besar + 4 kartu kecil)
+        [$featuredNews, $otherNews] = $this->getNewsSections(4);
 
-        //  berita lainnya
-        $otherNews = News::where('is_featured', false)
-                                ->latest()
-                                ->take(4)
-                                ->get();
-        
-        // GALERY
-        $gallerys = Gallery::latest()
-                            ->take(6)
-                            ->get();
+        // Galeri
+        $gallerys = Gallery::latest()->take(6)->get();
 
         return view('frontend.home', compact('featuredNews', 'otherNews', 'gallerys', 'menus'));
     }
@@ -46,14 +35,9 @@ class PengunjungController extends Controller
     // PENGUNJUNG : NEWS
     public function showNews()
     {
-        $featuredNews = News::where('is_featured', true)
-                                ->latest()
-                                ->first();
-
-        $otherNews = News::where('is_featured', false) 
-                                ->latest()
-                                ->get();
-
+        // Tanpa batas: semua berita lainnya ditampilkan
+        [$featuredNews, $otherNews] = $this->getNewsSections();
+    
         return view('frontend.news.index', compact('featuredNews', 'otherNews'));
     }
 
@@ -96,5 +80,23 @@ class PengunjungController extends Controller
         Contact::create($validatedData);
 
         return redirect()->back()->with('success', 'Pesan Anda telah dikirim. Terima kasih!');
+    }
+
+    /**
+    * Satu aturan untuk Home dan halaman Berita:
+    * - kartu besar = berita utama, atau berita terbaru kalau tidak ada yang utama
+    * - berita lainnya = semua kecuali kartu besar
+    */
+    private function getNewsSections(?int $limit = null): array
+    {
+        $featuredNews = News::where('is_featured', true)->latest()->first()
+            ?? News::latest()->first();
+
+        $otherNews = News::when($featuredNews, fn ($q) => $q->where('id', '!=', $featuredNews->id))
+            ->latest()
+            ->when($limit, fn ($q) => $q->take($limit))
+            ->get();
+
+        return [$featuredNews, $otherNews];
     }
 }
