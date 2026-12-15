@@ -8,26 +8,27 @@ use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\GalleryController;
+use App\Http\Controllers\Api\CompanyProfileController;
 
-// Route login
-Route::post('/login', [AuthController::class, 'login']);
+Route::name('api.')->group(function () {
 
-// Route logout dan me hanya dapat diakses oleh pengguna yang sudah login
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/me', [AuthController::class, 'me']);
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
 
-    // Menu
-    Route::apiResource('menus', MenuController::class);
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/me', [AuthController::class, 'me']);
 
-    // Contact
-    Route::get('/contacts/unread-count', [ContactController::class, 'unreadCount']);
-    Route::patch('/contacts/{contact}/read', [ContactController::class, 'markRead']);
-    Route::apiResource('contacts', ContactController::class)->only(['index', 'show', 'destroy']);
+        Route::apiResource('menus', MenuController::class);
 
-    // News
-    Route::apiResource('news', NewsController::class);
+        Route::get('/contacts/unread-count', [ContactController::class, 'unreadCount']);
+        Route::patch('/contacts/{contact}/read', [ContactController::class, 'markRead']);
+        Route::apiResource('contacts', ContactController::class)->only(['index', 'show', 'destroy']);
 
-    // Gallery
-    Route::apiResource('galleries', GalleryController::class);
+        Route::apiResource('news', NewsController::class);
+        Route::apiResource('galleries', GalleryController::class);
+
+        Route::get('/company-profile', [CompanyProfileController::class, 'show']);
+        Route::put('/company-profile', [CompanyProfileController::class, 'update']);
+    });
 });
