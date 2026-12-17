@@ -53,6 +53,13 @@ class PengunjungController extends Controller
         return view('frontend.gallery', compact('featuredGalleries', 'gallerys'));
     }
 
+    // PENGUNJUNG : MENU
+    public function showMenu()
+    {
+        $menus = Menu::latest()->get();
+        return view('frontend.menus', compact('menus'));
+    }
+
     // PENGUNJUNG : CONTACT
     public function showContact()
     {

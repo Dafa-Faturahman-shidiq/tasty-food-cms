@@ -44,6 +44,9 @@
                 <p class="col-span-full text-center text-white text-sm">Belum ada menu yang ditambahkan.</p>
             @endforelse
         </div>
+            <div class="text-center mt-12">
+                <a href="{{ route('menus') }}" class="btn-tasty">LIHAT SEMUA MENU</a>
+            </div>
     </section>
 
     {{-- NEWS SECTION --}}

@@ -5,8 +5,8 @@
 
 @section('content')
     {{-- Bagian 1: 3 Kartu Statistik Utama --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    
         {{-- Kartu 1: Total Berita --}}
         <div class="bg-white p-6 rounded-sm shadow-sm border border-neutral-100 flex items-center justify-between">
             <div>
@@ -14,12 +14,15 @@
                 <h3 class="text-3xl font-extrabold text-black mt-2">{{ $totalNews }}</h3>
             </div>
             <div class="w-12 h-12 rounded-sm bg-neutral-100 text-black flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+                    <path d="M18 14h-8"/>
+                    <path d="M15 18h-5"/>
+                    <path d="M10 6h8v4h-8V6Z"/>
                 </svg>
             </div>
         </div>
-
+    
         {{-- Kartu 2: Total Galeri --}}
         <div class="bg-white p-6 rounded-sm shadow-sm border border-neutral-100 flex items-center justify-between">
             <div>
@@ -27,25 +30,43 @@
                 <h3 class="text-3xl font-extrabold text-black mt-2">{{ $totalGalleries }}</h3>
             </div>
             <div class="w-12 h-12 rounded-sm bg-neutral-100 text-black flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                    <circle cx="9" cy="9" r="2"/>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
                 </svg>
             </div>
         </div>
-
-        {{-- Kartu 3: Pesan Masuk Belum Dibaca --}}
+    
+        {{-- Kartu 3: Pesan Belum Dibaca --}}
         <div class="bg-white p-6 rounded-sm shadow-sm border border-neutral-100 flex items-center justify-between">
             <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">Pesan Belum Dibaca</p>
                 <h3 class="text-3xl font-extrabold text-black mt-2">{{ $unreadContacts }}</h3>
             </div>
             <div class="w-12 h-12 rounded-sm bg-black text-white flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                 </svg>
             </div>
         </div>
-
+    
+        {{-- Kartu 4: Total Menu --}}
+        <div class="bg-white p-6 rounded-sm shadow-sm border border-neutral-100 flex items-center justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">Total Menu</p>
+                <h3 class="text-3xl font-extrabold text-black mt-2">{{ $totalMenus }}</h3>
+            </div>
+            <div class="w-12 h-12 rounded-sm bg-black text-white flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                    <path d="M7 2v20"/>
+                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                </svg>
+            </div>
+        </div>
+    
     </div>
 
     {{-- Bagian 2: Aktivitas Publikasi Terbaru & Pesan Masuk --}}

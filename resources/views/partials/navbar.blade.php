@@ -51,6 +51,11 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('menus') }}" class="pb-1.5 relative transition-opacity {{ request()->routeIs('menus') ? $activeDesktop : 'hover:opacity-75' }}">
+                    Menu
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('contact') }}" class="pb-1.5 relative transition-opacity {{ request()->routeIs('contact') ? $activeDesktop : 'hover:opacity-75' }}">
                     Kontak
                 </a>
@@ -65,6 +70,7 @@
             <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'underline underline-offset-4' : 'opacity-80' }}">Tentang</a></li>
             <li><a href="{{ route('news.index') }}" class="{{ request()->routeIs('news.*') ? 'underline underline-offset-4' : 'opacity-80' }}">Berita</a></li>
             <li><a href="{{ route('gallery') }}" class="{{ request()->routeIs('gallery') ? 'underline underline-offset-4' : 'opacity-80' }}">Galeri</a></li>
+            <li><a href="{{ route('menus') }}" class="{{ request()->routeIs('menus') ? 'underline underline-offset-4' : 'opacity-80' }}">Menu</a></li>
             <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'underline underline-offset-4' : 'opacity-80' }}">Kontak</a></li>
         </ul>
     </div>

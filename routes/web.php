@@ -42,6 +42,7 @@ Route::get('/news', [PengunjungController::class, 'showNews'])->name('news.index
 Route::get('/news/{slug}', [PengunjungController::class, 'showNewsDetail'])->name('news.show');
 
 Route::get('/gallery', [PengunjungController::class, 'showGallery'])->name('gallery');
+Route::get('/menu', [PengunjungController::class, 'showMenu'])->name('menus');
 
 Route::get('/contact', [PengunjungController::class, 'showContact'])->name('contact');
 Route::post('/contact', [PengunjungController::class, 'storeContact'])->name('contact.store');

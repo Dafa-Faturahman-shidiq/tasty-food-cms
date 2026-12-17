@@ -33,6 +33,21 @@ body {
     text-decoration: none;
 }
 
+.btn-tasty-white {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 0; /* Kotak tegas sesuai desain */
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+
 .btn-tasty:hover {
     background-color: #333333;
     color: var(--color-white);
